@@ -564,20 +564,20 @@ const stepsRouteBtn = progressSteps({ ...createMemory(), buttonTraded: true, key
 check('r14 checklist carries a drawn route icon per route', stepsRouteFish[0].route === 'fish' && stepsRouteBtn[0].route === 'button' && stepsStart[0].route === null);
 const knSource14 = fs.readFileSync(new URL('./game/js/keeper-notes.js', import.meta.url), 'utf8');
 check('r14 [source-text] route icon painter present', knSource14.includes('drawRouteIcon'));
-check('r14 [source-text] keeper notes set at 18px rows', knSource14.includes("'18px system-ui"));
+check('r14 [source-text] keeper notes set at 20px rows', knSource14.includes("'20px system-ui"));
 const mainSource14 = fs.readFileSync(new URL('./game/js/main.js', import.meta.url), 'utf8');
 check('r14 [source-text] no 12px pill remains', !mainSource14.includes('12px'));
-check('r14 [source-text] every pill uses the 17px floor', mainSource14.includes("ctx.font = 'bold 17px system-ui, sans-serif'"));
-check('r14 [source-text] cursor chip enlarged to 24px', mainSource14.includes("bold 24px system-ui"));
+check('r14 [source-text] every pill uses the 20px floor', mainSource14.includes("ctx.font = 'bold 20px system-ui, sans-serif'"));
+check('r14 [source-text] cursor chip enlarged to 27px', mainSource14.includes("bold 27px system-ui"));
 check('r14 [source-text] paw trail paints walk evidence', mainSource14.includes('drawPawTrail') && mainSource14.includes('state.trail'));
 const invSource14 = fs.readFileSync(new URL('./game/js/inventory.js', import.meta.url), 'utf8');
-check('r14 [source-text] inventory labels at 17px bold', invSource14.includes("bold 17px system-ui, sans-serif'; ctx.textAlign = 'center'"));
+check('r14 [source-text] inventory labels at 19px bold', invSource14.includes("bold 19px system-ui, sans-serif'; ctx.textAlign = 'center'"));
 check('r14 [source-text] no microtext OIL remains in inventory', !invSource14.includes("'OIL'"));
 const harborSource14 = fs.readFileSync(new URL('./game/js/scene-harbor.js', import.meta.url), 'utf8');
-check('r14 [source-text] memory tag at 17px bold', harborSource14.includes("bold 17px system-ui, sans-serif'") && harborSource14.includes('Bram remembers'));
+check('r14 [source-text] memory tag at 19px bold', harborSource14.includes("bold 19px system-ui, sans-serif'") && harborSource14.includes('Bram remembers'));
 const charSource14 = fs.readFileSync(new URL('./game/js/characters.js', import.meta.url), 'utf8');
 check('r14 [source-text] gull shows the fish route in its beak', charSource14.includes('silver fish hangs from the beak'));
-check('r14 [source-text] traded button enlarged on the gull', charSource14.includes('arc(bx, by, 8, 0, 7)'));
+check('r14 [source-text] traded button enlarged on the gull', charSource14.includes('arc(bx, by, 11, 0, 7)'));
 check('r14 harbor painter runs with fish-route trail state', paintsOk(() => paintHarborScene(stubCanvas(), payoffState('harbor', { keyDropped: true, fedGull: true }), 2.5)));
 check('r14 end painter runs with button-route state', paintsOk(() => paintEndingScene(stubCanvas(), payoffState('end', { buttonTraded: true, litLamp: true }), 2.5)));
 

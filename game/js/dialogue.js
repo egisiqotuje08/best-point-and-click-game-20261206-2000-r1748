@@ -19,21 +19,21 @@ export class Dialogue {
     if (!this.active) return;
     const [who, text] = this.current;
     if (who === 'Logbook') return this.drawLogbook(ctx, W, text);
-    const x = 24, y = 548, w = W - 48, h = 88;
+    const x = 24, y = 538, w = W - 48, h = 100;
     ctx.fillStyle = 'rgba(8,18,34,0.88)';
     roundRect(ctx, x, y, w, h, 14); ctx.fill();
     ctx.strokeStyle = 'rgba(255,196,86,0.85)'; ctx.lineWidth = 2; ctx.stroke();
     // Speaker badge: initial in a gold ring, so who speaks reads before the words do.
-    ctx.beginPath(); ctx.arc(x + 34, y + 44, 17, 0, 7);
+    ctx.beginPath(); ctx.arc(x + 34, y + 50, 17, 0, 7);
     ctx.fillStyle = who === 'Bram' ? '#5a3d12' : '#7a3b12'; ctx.fill();
     ctx.strokeStyle = '#ffc456'; ctx.lineWidth = 2; ctx.stroke();
     ctx.fillStyle = '#ffe9a8'; ctx.font = 'bold 19px Georgia, serif'; ctx.textAlign = 'center';
-    ctx.fillText(who.charAt(0), x + 34, y + 51);
-    ctx.fillStyle = '#ffc456'; ctx.font = 'bold 21px Georgia, serif'; ctx.textAlign = 'left';
-    ctx.fillText(who, x + 62, y + 30);
-    ctx.fillStyle = '#f4ecd8'; ctx.font = '24px Georgia, serif';
-    wrapText(ctx, text.slice(0, Math.floor(this.shown)), x + 62, y + 60, w - 82, 29);
-    ctx.fillStyle = 'rgba(244,236,216,0.8)'; ctx.font = 'bold 17px system-ui, sans-serif'; ctx.textAlign = 'right';
+    ctx.fillText(who.charAt(0), x + 34, y + 57);
+    ctx.fillStyle = '#ffc456'; ctx.font = 'bold 23px Georgia, serif'; ctx.textAlign = 'left';
+    ctx.fillText(who, x + 62, y + 32);
+    ctx.fillStyle = '#f4ecd8'; ctx.font = '26px Georgia, serif';
+    wrapText(ctx, text.slice(0, Math.floor(this.shown)), x + 62, y + 64, w - 150, 31);
+    ctx.fillStyle = 'rgba(244,236,216,0.8)'; ctx.font = 'bold 19px system-ui, sans-serif'; ctx.textAlign = 'right';
     ctx.fillText('click ▸', x + w - 16, y + h - 12);
   }
   // drawLogbook renders the keeper's logbook as an open two-page panel at top right,

@@ -257,14 +257,14 @@ export function paintHarborScene(ctx, s, t) {
     // Memory receipt: Bram's remembered route rides beside him, so the NPC's
     // memory reads even before the dialogue line does.
     const tag = s.memory.buttonTraded ? 'Bram remembers: traded the button' : 'Bram remembers: fed the gull';
-    ctx.font = 'bold 17px system-ui, sans-serif';
-    const tw = ctx.measureText(tag).width + 28;
-    const tx = bp.x - tw - 34, ty = bp.y - 202;
+    ctx.font = 'bold 19px system-ui, sans-serif';
+    const tw = ctx.measureText(tag).width + 30;
+    const tx = bp.x - tw - 34, ty = bp.y - 206;
     ctx.fillStyle = 'rgba(8,18,34,0.85)';
-    ctx.beginPath(); ctx.roundRect(tx, ty, tw, 32, 9); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(tx, ty, tw, 36, 9); ctx.fill();
     ctx.strokeStyle = 'rgba(255,196,86,0.8)'; ctx.lineWidth = 1.6; ctx.stroke();
     ctx.fillStyle = '#ffe9a8'; ctx.textAlign = 'center';
-    ctx.fillText(tag, tx + tw / 2, ty + 22);
+    ctx.fillText(tag, tx + tw / 2, ty + 25);
   }
   drawCatNori(ctx, s.catX, 512, s.catDir, s.walkPhase, s.walking);
   // Foreground silhouettes for depth.

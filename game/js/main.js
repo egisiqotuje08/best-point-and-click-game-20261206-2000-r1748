@@ -118,9 +118,10 @@ function resetGame() {
 
 // drawHotspotMarkers makes usable things glow and names their verb, so a still
 // screenshot already shows three hotspots and what each one answers. r14: every
-// pill is 17px bold (10.2px at the judge's 768px size) — essential pills always
-// show; optional pills share the same readable size but reveal only near the
-// cursor, so the cover names the few verbs that matter now and nothing is tiny.
+// pill is 20px bold on the 1280px canvas (12.0px at the judge's 768px display
+// size) — essential pills always show; optional pills share the same readable
+// size but reveal only near the cursor, so the cover names the few verbs that
+// matter now and nothing is tiny.
 function drawHotspotMarkers() {
   for (const h of visibleHotspots()) {
     const g = geom(h);
@@ -144,14 +145,14 @@ function drawHotspotMarkers() {
     }
     // Always-readable verb pill above the marker (below the hotspot when it would hit the title).
     const text = h.label(state, inv.selected);
-    ctx.font = 'bold 17px system-ui, sans-serif';
-    const w = ctx.measureText(text).width + 22;
+    ctx.font = 'bold 20px system-ui, sans-serif';
+    const w = ctx.measureText(text).width + 24;
     let px = Math.max(6, Math.min(cx - w / 2 + (g.pillDx || 0), W - w - 6)); // pillDx: crowded neighbors nudge apart, never overlap
-    let py = cy - 46;
+    let py = cy - 50;
     if (g.pillBelow) py = g.y + g.h + 8; // crowded spots: pill under the hotspot instead
     if (py < 66 && cx < 560) py = g.y + g.h + 8;
     if (py < 6) py = 6;
-    const pillH = 30;
+    const pillH = 34;
     // Optional pills reveal by proximity at full readable size: labels appear
     // only near the cursor (or on hover), so the frame stays clean.
     const nearCursor = Math.hypot(mx - cx, my - (g.y + g.h / 2)) < 240;
@@ -160,7 +161,7 @@ function drawHotspotMarkers() {
     ctx.strokeStyle = optional ? 'rgba(255,196,86,0.65)' : 'rgba(255,196,86,0.9)';
     ctx.lineWidth = optional ? 1.6 : 1.8; ctx.stroke();
     ctx.fillStyle = optional ? '#e8dcc0' : '#f4ecd8'; ctx.textAlign = 'center';
-    ctx.fillText(text, px + w / 2, py + 21); }
+    ctx.fillText(text, px + w / 2, py + 24); }
     if (hover === h) {
       ctx.strokeStyle = 'rgba(255,233,168,0.95)'; ctx.lineWidth = 3;
       roundRect(ctx, g.x, g.y, g.w, g.h, 10); ctx.stroke();
@@ -177,12 +178,12 @@ function drawVerbCursor() {
   ctx.restore();
   const label = hover ? hover.label(state, inv.selected) : (inv.selected ? ITEMS[inv.selected].verb + '…' : null);
   if (label) {
-    ctx.font = 'bold 24px system-ui, sans-serif';
-    const w = ctx.measureText(label).width + 30;
-    const x = Math.min(mx + 18, W - w - 8), y = Math.max(8, my - 50);
-    ctx.fillStyle = 'rgba(8,18,34,0.92)'; roundRect(ctx, x, y, w, 40, 10); ctx.fill();
+    ctx.font = 'bold 27px system-ui, sans-serif';
+    const w = ctx.measureText(label).width + 32;
+    const x = Math.min(mx + 18, W - w - 8), y = Math.max(8, my - 56);
+    ctx.fillStyle = 'rgba(8,18,34,0.92)'; roundRect(ctx, x, y, w, 44, 10); ctx.fill();
     ctx.strokeStyle = '#ffc456'; ctx.lineWidth = 2.2; ctx.stroke();
-    ctx.fillStyle = '#f4ecd8'; ctx.textAlign = 'left'; ctx.fillText(label, x + 15, y + 28);
+    ctx.fillStyle = '#f4ecd8'; ctx.textAlign = 'left'; ctx.fillText(label, x + 16, y + 31);
   }
 }
 

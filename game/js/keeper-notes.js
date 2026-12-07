@@ -48,35 +48,35 @@ export function drawRouteIcon(ctx, route, cx, cy) {
 
 // drawKeeperNotes paints the panel under the title: a ticked box per finished
 // deed, a gold ring on the step in hand, the route icon on the key row, and the
-// current goal as the last line. Every glyph is 17px or larger on the 1280px
-// canvas, so nothing falls below 10px at the judge's 768px display size.
+// current goal as the last line. Every glyph is 19px or larger on the 1280px
+// canvas, so nothing falls below 11px at the judge's 768px display size.
 export function drawKeeperNotes(ctx, m, goalText) {
   const steps = progressSteps(m);
   const active = steps.findIndex(s => !s.done);
-  const x = 24, y = 70, w = 500, rowH = 28, h = 46 + steps.length * rowH + 34;
+  const x = 24, y = 70, w = 520, rowH = 30, h = 48 + steps.length * rowH + 36;
   ctx.fillStyle = 'rgba(8,18,34,0.74)';
   roundRect(ctx, x, y, w, h, 10); ctx.fill();
   ctx.strokeStyle = 'rgba(255,196,86,0.55)'; ctx.lineWidth = 1.6; ctx.stroke();
-  ctx.fillStyle = '#ffc456'; ctx.font = 'bold 17px system-ui, sans-serif'; ctx.textAlign = 'left';
-  ctx.fillText("KEEPER'S NOTES", x + 14, y + 24);
-  ctx.fillStyle = '#d8cba8'; ctx.font = 'italic 17px Georgia, serif';
-  ctx.fillText('bright things win keys', x + 196, y + 24);
+  ctx.fillStyle = '#ffc456'; ctx.font = 'bold 19px system-ui, sans-serif'; ctx.textAlign = 'left';
+  ctx.fillText("KEEPER'S NOTES", x + 14, y + 26);
+  ctx.fillStyle = '#d8cba8'; ctx.font = 'italic 19px Georgia, serif';
+  ctx.fillText('bright things win keys', x + 214, y + 26);
   steps.forEach((s, i) => {
-    const ry = y + 52 + i * rowH;
-    const bx = x + 14, by = ry - 15;
+    const ry = y + 56 + i * rowH;
+    const bx = x + 14, by = ry - 16;
     if (s.done) {
-      ctx.fillStyle = '#ffc456'; roundRect(ctx, bx, by, 18, 18, 4); ctx.fill();
-      ctx.strokeStyle = '#14202e'; ctx.lineWidth = 2.6;
-      ctx.beginPath(); ctx.moveTo(bx + 4, by + 9); ctx.lineTo(bx + 8, by + 13); ctx.lineTo(bx + 14, by + 4.5); ctx.stroke();
+      ctx.fillStyle = '#ffc456'; roundRect(ctx, bx, by, 20, 20, 4); ctx.fill();
+      ctx.strokeStyle = '#14202e'; ctx.lineWidth = 2.8;
+      ctx.beginPath(); ctx.moveTo(bx + 4.5, by + 10); ctx.lineTo(bx + 9, by + 14.5); ctx.lineTo(bx + 15.5, by + 5); ctx.stroke();
     } else {
-      ctx.strokeStyle = i === active ? '#ffe9a8' : 'rgba(244,236,216,0.5)'; ctx.lineWidth = i === active ? 2.6 : 1.8;
-      roundRect(ctx, bx, by, 18, 18, 4); ctx.stroke();
+      ctx.strokeStyle = i === active ? '#ffe9a8' : 'rgba(244,236,216,0.5)'; ctx.lineWidth = i === active ? 2.8 : 2;
+      roundRect(ctx, bx, by, 20, 20, 4); ctx.stroke();
     }
-    ctx.font = (i === active ? 'bold ' : '') + '18px system-ui, sans-serif';
+    ctx.font = (i === active ? 'bold ' : '') + '20px system-ui, sans-serif';
     ctx.fillStyle = s.done ? '#e3d5ae' : i === active ? '#f4ecd8' : '#b3a582';
-    ctx.fillText(s.label + ' — ' + s.note, bx + 28, ry, w - 110);
-    if (s.route) drawRouteIcon(ctx, s.route, x + w - 44, ry - 6);
+    ctx.fillText(s.label + ' — ' + s.note, bx + 30, ry, w - 116);
+    if (s.route) drawRouteIcon(ctx, s.route, x + w - 46, ry - 7);
   });
-  ctx.fillStyle = '#ffe9a8'; ctx.font = 'bold italic 17px system-ui, sans-serif';
-  ctx.fillText(goalText, x + 14, y + h - 12, w - 28);
+  ctx.fillStyle = '#ffe9a8'; ctx.font = 'bold italic 19px system-ui, sans-serif';
+  ctx.fillText(goalText, x + 14, y + h - 13, w - 28);
 }

@@ -28,31 +28,31 @@ export class Inventory {
   remove(id) { this.items = this.items.filter(i => i !== id); if (this.selected === id) this.selected = null; }
   // slotAt returns the item id under a point, or null.
   slotAt(x, y) {
-    if (y < 648 || y > 706) return null;
-    const i = Math.floor((x - 150) / 84);
+    if (y < 646 || y > 708) return null;
+    const i = Math.floor((x - 150) / 88);
     return i >= 0 && i < this.items.length ? this.items[i] : null;
   }
   draw(ctx) {
     ctx.fillStyle = 'rgba(8,18,34,0.9)'; ctx.fillRect(0, 640, 1280, 80);
-    ctx.fillStyle = '#ffc456'; ctx.font = 'bold 17px system-ui, sans-serif'; ctx.textAlign = 'left';
-    ctx.fillText('INVENTORY', 24, 686);
+    ctx.fillStyle = '#ffc456'; ctx.font = 'bold 19px system-ui, sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('INVENTORY', 24, 688);
     this.items.forEach((id, i) => {
-      const x = 150 + i * 84, y = 648;
+      const x = 150 + i * 88, y = 646;
       ctx.fillStyle = this.selected === id ? '#5a3d12' : '#16283f';
-      roundRect(ctx, x, y, 72, 58, 8); ctx.fill();
+      roundRect(ctx, x, y, 76, 62, 8); ctx.fill();
       ctx.strokeStyle = this.selected === id ? '#ffc456' : 'rgba(244,236,216,0.35)'; ctx.lineWidth = 2; ctx.stroke();
-      drawItemIcon(ctx, id, x + 36, y + 21);
-      // Name under every icon at 17px bold, so the strip names its objects at judge size.
-      ctx.fillStyle = this.selected === id ? '#ffe9a8' : '#e8dcc0'; ctx.font = 'bold 17px system-ui, sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(SHORT_NAMES[id] || ITEMS[id].name, x + 36, y + 53);
+      drawItemIcon(ctx, id, x + 38, y + 23);
+      // Name under every icon at 19px bold (11.4px at judge size), so the strip names its objects in any still frame.
+      ctx.fillStyle = this.selected === id ? '#ffe9a8' : '#e8dcc0'; ctx.font = 'bold 19px system-ui, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(SHORT_NAMES[id] || ITEMS[id].name, x + 38, y + 57);
     });
     if (this.selected) {
-      ctx.fillStyle = '#f4ecd8'; ctx.font = '17px system-ui, sans-serif'; ctx.textAlign = 'left';
-      ctx.fillText('Selected: ' + ITEMS[this.selected].name + ' — click a hotspot to use it', 150 + this.items.length * 84 + 22, 686);
+      ctx.fillStyle = '#f4ecd8'; ctx.font = '19px system-ui, sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('Selected: ' + ITEMS[this.selected].name + ' — click a hotspot to use it', 150 + this.items.length * 88 + 22, 688);
     } else {
       // Quiet controls cue: teaches verb + inventory interaction without crowding the scene.
-      ctx.fillStyle = '#cfc0a0'; ctx.font = '17px system-ui, sans-serif'; ctx.textAlign = 'left';
-      ctx.fillText('Click a verb pill — Nori walks there · double-click to run', 470, 686);
+      ctx.fillStyle = '#cfc0a0'; ctx.font = '19px system-ui, sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('Click a verb pill — Nori walks there · double-click to run', 480, 688);
     }
   }
 }

@@ -175,11 +175,11 @@ export function drawGull(ctx, x, y, t, fed, wearingButton) {
     // as the trade route's receipt in a small screenshot.
     ctx.strokeStyle = '#8e6a3d'; ctx.lineWidth = 1.6;
     ctx.beginPath(); ctx.moveTo(11, -19); ctx.quadraticCurveTo(12, -13, 10, -9); ctx.stroke();
-    const bx = 10, by = -6;
-    ctx.fillStyle = '#e8b64c'; ctx.beginPath(); ctx.arc(bx, by, 8, 0, 7); ctx.fill();
-    ctx.strokeStyle = '#8a5f14'; ctx.lineWidth = 1.6; ctx.stroke();
+    const bx = 10, by = -5;
+    ctx.fillStyle = '#e8b64c'; ctx.beginPath(); ctx.arc(bx, by, 11, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#8a5f14'; ctx.lineWidth = 2; ctx.stroke();
     ctx.fillStyle = '#493a2b';
-    for (const [hx, hy] of [[-2.8, -2.8], [2.8, -2.8], [-2.8, 2.8], [2.8, 2.8]]) {
+    for (const [hx, hy] of [[-3.8, -3.8], [3.8, -3.8], [-3.8, 3.8], [3.8, 3.8]]) {
       ctx.beginPath(); ctx.arc(bx + hx, by + hy, 0.65, 0, 7); ctx.fill();
     }
     const glint = 0.55 + (Math.sin(t * 5) + 1) * 0.2;
