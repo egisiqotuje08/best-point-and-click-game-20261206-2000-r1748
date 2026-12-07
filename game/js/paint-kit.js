@@ -24,6 +24,31 @@ export function gullSilhouette(ctx, x, y, s, flap) {
   ctx.quadraticCurveTo(x + 5 * s, y + 3 * s, x + 14 * s, y - f); ctx.stroke();
 }
 
+// drawCatConstellation — the harbor's signature: eleven bright stars joined by
+// hairlines into a sitting cat, tail curled, watching the lamp. The game's own
+// mark in the sky, present in harbor and ending frames alike.
+export function drawCatConstellation(ctx, t) {
+  const pts = [
+    [748, 58], [766, 50], [786, 58], [794, 78], [802, 106], [838, 126],
+    [852, 110], [818, 130], [742, 130], [738, 96], [746, 80],
+  ];
+  const tw = 0.75 + 0.25 * Math.sin(t * 1.3);
+  ctx.strokeStyle = `rgba(255,220,150,${0.34 * tw})`; ctx.lineWidth = 1.3;
+  ctx.beginPath();
+  pts.forEach(([x, y], i) => { if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+  ctx.closePath(); ctx.stroke();
+  // Ear triangles and the curled tail line.
+  ctx.beginPath();
+  ctx.moveTo(748, 58); ctx.lineTo(752, 44); ctx.lineTo(762, 54);
+  ctx.moveTo(786, 58); ctx.lineTo(784, 44); ctx.lineTo(774, 54);
+  ctx.moveTo(802, 106); ctx.quadraticCurveTo(830, 118, 852, 110);
+  ctx.stroke();
+  ctx.fillStyle = `rgba(255,246,220,${0.9 * tw})`;
+  for (const [x, y] of pts) { ctx.beginPath(); ctx.arc(x, y, 2.4, 0, 7); ctx.fill(); }
+  ctx.fillStyle = `rgba(255,246,220,${0.95 * tw})`;
+  for (const [x, y] of [[752, 44], [784, 44]]) { ctx.beginPath(); ctx.arc(x, y, 2, 0, 7); ctx.fill(); }
+}
+
 export function sky(ctx, top, mid, bot, t, night) {
   const g = ctx.createLinearGradient(0, 0, 0, 560);
   g.addColorStop(0, top); g.addColorStop(0.5, mid); g.addColorStop(0.82, bot); g.addColorStop(1, bot);
@@ -50,6 +75,7 @@ export function sky(ctx, top, mid, bot, t, night) {
   cloud(ctx, 40, 260, 200, 'rgba(30,54,86,0.5)', null);
   cloud(ctx, 500, 150, 250, 'rgba(26,48,80,0.5)', null);
   cloud(ctx, 860, 300, 230, 'rgba(30,54,86,0.45)', null);
+  drawCatConstellation(ctx, t);
   // Moon with halo rings and craters — kept quieter than the lamp so the
   // lighthouse column stays the frame's one bright vertical.
   ctx.fillStyle = 'rgba(247,234,208,0.03)'; ctx.beginPath(); ctx.arc(620, 82, 44, 0, 7); ctx.fill();

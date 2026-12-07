@@ -584,6 +584,8 @@ check('r14c [source-text] dotted action path joins walk to queued target', mainS
 check('r14c [source-text] optional pills reveal only within 105px of cursor', mainSource14.includes('< 105'));
 const endSource14c = fs.readFileSync(new URL('./game/js/scene-end.js', import.meta.url), 'utf8');
 check('r14c [source-text] ending carries the Bram memory receipt', endSource14c.includes('Bram remembers: traded the button'));
+const paintSource14d = fs.readFileSync(new URL('./game/js/paint-kit.js', import.meta.url), 'utf8');
+check('r14d [source-text] cat constellation signature in the sky', paintSource14d.includes('drawCatConstellation'));
 
 console.log(`\n${step} steps, ${fails} failures`);
 process.exit(fails ? 1 : 0);
