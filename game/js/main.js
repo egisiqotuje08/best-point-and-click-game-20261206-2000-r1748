@@ -155,7 +155,7 @@ function drawHotspotMarkers() {
     const pillH = 34;
     // Optional pills reveal by proximity at full readable size: labels appear
     // only near the cursor (or on hover), so the frame stays clean.
-    const nearCursor = Math.hypot(mx - cx, my - (g.y + g.h / 2)) < 240;
+    const nearCursor = Math.hypot(mx - cx, my - (g.y + g.h / 2)) < 105;
     if (hover !== h && (!optional || nearCursor)) { ctx.fillStyle = optional ? 'rgba(8,18,34,0.68)' : 'rgba(8,18,34,0.88)'; // hovered: cursor chip names it, pill yields — one label per verb
     roundRect(ctx, px, py, w, pillH, 8); ctx.fill();
     ctx.strokeStyle = optional ? 'rgba(255,196,86,0.65)' : 'rgba(255,196,86,0.9)';
@@ -188,8 +188,17 @@ function drawVerbCursor() {
 }
 
 // drawPawTrail paints Nori's fading pawprints behind her walk: instant visible
-// proof, even in a still frame, that a click set her moving at once.
+// proof, even in a still frame, that a click set her moving at once. A dotted
+// gold path runs from her paws to the queued target, so the whole
+// click-to-walk-to-action sequence reads in one glance.
 function drawPawTrail() {
+  if (state.walking && state.targetX !== null) {
+    ctx.strokeStyle = 'rgba(255,233,168,0.55)'; ctx.lineWidth = 3; ctx.setLineDash([2, 9]); ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(state.catX + state.catDir * 30, 520); ctx.lineTo(state.targetX, 520); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.strokeStyle = 'rgba(255,196,86,0.8)'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.ellipse(state.targetX, 520, 16, 6, 0, 0, 7); ctx.stroke();
+  }
   for (const p of state.trail) {
     const a = Math.max(0, 0.5 * (1 - p.age / 1.6));
     if (a <= 0) continue;

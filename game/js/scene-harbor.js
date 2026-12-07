@@ -232,10 +232,10 @@ export function paintHarborScene(ctx, s, t) {
     const gl = 0.65 + Math.sin(t * 4) * 0.35;
     ctx.fillStyle = `rgba(255,196,86,${0.16 * gl})`;
     ctx.beginPath(); ctx.arc(518, 493, 30, 0, 7); ctx.fill();
-    ctx.strokeStyle = '#ffc456'; ctx.lineWidth = 7;
-    ctx.beginPath(); ctx.arc(500, 492, 16, 0, 7); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(516, 492); ctx.lineTo(552, 492);
-    ctx.moveTo(540, 492); ctx.lineTo(540, 508); ctx.moveTo(552, 492); ctx.lineTo(552, 504); ctx.stroke();
+    ctx.strokeStyle = '#ffc456'; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.arc(498, 492, 19, 0, 7); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(517, 492); ctx.lineTo(558, 492);
+    ctx.moveTo(544, 492); ctx.lineTo(544, 510); ctx.moveTo(558, 492); ctx.lineTo(558, 506); ctx.stroke();
     ctx.strokeStyle = `rgba(255,246,220,${gl})`; ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.moveTo(498, 462); ctx.lineTo(498, 482); ctx.moveTo(488, 472); ctx.lineTo(508, 472);

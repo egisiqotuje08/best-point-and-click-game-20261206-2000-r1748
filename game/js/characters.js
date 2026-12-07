@@ -161,7 +161,7 @@ export function drawGull(ctx, x, y, t, fed, wearingButton) {
   if (fed && !wearingButton) {
     // The feeding route, shown not told: the silver fish hangs from the beak
     // that just traded the key for it.
-    ctx.save(); ctx.translate(40, -16); ctx.rotate(0.5);
+    ctx.save(); ctx.translate(40, -16); ctx.rotate(0.5); ctx.scale(1.4, 1.4);
     ctx.fillStyle = '#dfe9f2';
     ctx.beginPath(); ctx.ellipse(0, 6, 5.5, 11, 0, 0, 7); ctx.fill();
     ctx.beginPath(); ctx.moveTo(0, -4); ctx.lineTo(-6, -12); ctx.lineTo(6, -12); ctx.closePath(); ctx.fill();

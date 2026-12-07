@@ -132,6 +132,19 @@ export function paintEndingScene(ctx, s, t) {
     }
   }
   drawKeeperBram(ctx, bp.x, bp.y, t, bp.pose);
+  if (s.memory.keyDropped) {
+    // The same memory receipt as the harbor: paired with the cover's tag, the
+    // two routes' Bram lines contrast at a glance across the sheet.
+    const tag = s.memory.buttonTraded ? 'Bram remembers: traded the button' : 'Bram remembers: fed the gull';
+    ctx.font = 'bold 19px system-ui, sans-serif';
+    const tw = ctx.measureText(tag).width + 30;
+    const tx = bp.x - tw - 34, ty = bp.y - 206;
+    ctx.fillStyle = 'rgba(8,18,34,0.85)';
+    ctx.beginPath(); ctx.roundRect(tx, ty, tw, 36, 9); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,196,86,0.8)'; ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.fillStyle = '#ffe9a8'; ctx.textAlign = 'center';
+    ctx.fillText(tag, tx + tw / 2, ty + 25);
+  }
   drawCatNori(ctx, s.catX, 512, s.catDir, s.walkPhase, s.walking);
   ctx.fillStyle = 'rgba(6,14,26,0.85)';
   ctx.beginPath(); ctx.moveTo(0, 560); ctx.lineTo(0, 528); ctx.lineTo(70, 540); ctx.lineTo(120, 560); ctx.closePath(); ctx.fill();
